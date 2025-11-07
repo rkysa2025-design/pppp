@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="قوانين سيرفر INFINITY - قوانين اللعب العادل والممتع">
+    <meta name="theme-color" content="#0A0A0A">
+    <title>قوانين السيرفر - INFINITY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-background: #0A0A0A;
+            --color-surface: #1A1A1A;
+            --color-surface-light: #252530;
+            --color-text: #F0F0F0;
+            --color-text-secondary: #B0B0B0;
+            --color-primary: #00FFFF;
+            --color-secondary: #FF00FF;
+            --color-accent: #00FF88;
+            --font-family: 'Almarai', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--color-background) 0%, #0F0F1E 50%, var(--color-background) 100%);
+            background-attachment: fixed;
+            color: var(--color-text);
+            font-family: var(--font-family);
+            direction: rtl;
+            text-align: right;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, rgba(0, 255, 255, 0.1) 0%, transparent 100%);
+            border-bottom: 2px solid rgba(0, 255, 255, 0.2);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .header h1 {
+            font-size: 4em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3); }
+            50% { text-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 60px rgba(0, 255, 255, 0.5); }
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Rules Grid */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        /* Rule Card */
+        .rule-card {
+            background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-light) 100%);
+            border: 2px solid rgba(0, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 0;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .rule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .rule-card:hover::before {
+            left: 100%;
+        }
+
+        .rule-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4), inset 0 0 20px rgba(0, 255, 255, 0.1);
+            transform: translateY(-8px);
+        }
+
+        .rule-card.active {
+            border-color: var(--color-accent);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.5), inset 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        /* Rule Header */
+        .rule-header {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .rule-card.active .rule-header {
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        .rule-number {
+            font-size: 2.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .rule-title-section {
+            flex: 1;
+            margin-right: 20px;
+        }
+
+        .rule-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rule-title i {
+            color: var(--color-primary);
+            font-size: 1.2em;
+        }
+
+        .rule-subtitle {
+            font-size: 0.95em;
+            color: var(--color-text-secondary);
+            font-weight: 300;
+        }
+
+        .toggle-icon {
+            font-size: 1.8em;
+            color: var(--color-primary);
+            transition: var(--transition);
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .rule-card.active .toggle-icon {
+            color: var(--color-accent);
+            transform: rotate(180deg);
+        }
+
+        /* Rule Details */
+        .rule-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            padding: 0 25px;
+        }
+
+        .rule-card.active .rule-details {
+            max-height: 1000px;
+            padding: 20px 25px 25px;
+        }
+
+        .rule-details p {
+            margin-bottom: 15px;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            font-size: 0.95em;
+        }
+
+        .rule-details p:last-child {
+            margin-bottom: 0;
+        }
+
+        .rule-details ul {
+            list-style: none;
+            margin: 15px 0 0 0;
+        }
+
+        .rule-details li {
+            padding: 10px 0;
+            padding-right: 20px;
+            position: relative;
+            color: var(--color-text-secondary);
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        .rule-details li::before {
+            content: '▸';
+            position: absolute;
+            right: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Footer Section */
+        .footer {
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 2px solid rgba(0, 255, 255, 0.2);
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 255, 255, 0.05) 100%);
+            margin-top: 60px;
+        }
+
+        .footer p {
+            font-size: 1em;
+            color: var(--color-text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .footer .warning {
+            color: #FF6B6B;
+            font-weight: 700;
+            font-size: 1.1em;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #FF6B6B;
+            margin-top: 20px;
+            display: inline-block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 50px 20px 40px;
+                margin-bottom: 40px;
+            }
+
+            .header h1 {
+                font-size: 2.5em;
+                letter-spacing: 1px;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin-bottom: 50px;
+            }
+
+            .rule-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .rule-title-section {
+                margin-right: 0;
+                width: 100%;
+            }
+
+            .rule-number {
+                font-size: 2em;
+            }
+
+            .rule-title {
+                font-size: 1.2em;
+            }
+
+            .toggle-icon {
+                position: absolute;
+                top: 20px;
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .rule-title {
+                font-size: 1.1em;
+            }
+
+            .rule-number {
+                font-size: 1.8em;
+                min-width: 50px;
+            }
+
+            .footer .warning {
+                font-size: 0.95em;
+            }
+        }
+
+        /* Scroll animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .rule-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .rule-card:nth-child(1) { animation-delay: 0.1s; }
+        .rule-card:nth-child(2) { animation-delay: 0.2s; }
+        .rule-card:nth-child(3) { animation-delay: 0.3s; }
+        .rule-card:nth-child(4) { animation-delay: 0.4s; }
+        .rule-card:nth-child(5) { animation-delay: 0.5s; }
+        .rule-card:nth-child(6) { animation-delay: 0.6s; }
+        .rule-card:nth-child(7) { animation-delay: 0.7s; }
+        .rule-card:nth-child(8) { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>INFINITY</h1>
+            <p>لضمان تجربة لعب عادلة وممتعة للجميع، يرجى اتباع هذه القوانين بعناية</p>
+        </div>
+
+        <!-- Rules Grid -->
+        <div class="rules-grid">
+            <!-- Rule 1 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <div class="rule-number">01</div>
+                    <div class="rule-title-section">
+                        <div class="rule-title">
+                            <i class="fas fa-sync-alt"></i>
+                            قوانين الحياة الجديدة - NLR
+                        </div>
+                        <div class="rule-subtitle">في حال اغماؤك بشكل كامل لا يمكنك الكلام أو الحركة</div>
+                    </div>
+                    <div class="toggle-icon">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="rule-details">
+                    <p>في حال تم اسقاطك من قبل شخص و تم انعاشك من قبل مسعفين تستطيع تذكر جميع الاحداث</p>
+                    <p>في حال تم اعطائك ابرة "في العيادة الخاصة" من احد اللاعبين الذين لديهم عداوة معك لا تستطيع تذكر اي شيئ حصل لك ( منها العداوات او الاحداث )</p>
+                </div>
+            </div>
+
+            <!-- Rule 2 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <div class="rule-number">02</div>
+                    <div class="rule-title-section">
+                        <div class="rule-title">
+                            <i class="fas fa-gamepad"></i>
+                            الباور جيمنج - PowerGaming
+                        </div>
+                        <div class="rule-subtitle">استخدام الوسائل غير الموجودة في اللعبة للحصول على ميزة</div>
+                    </div>
+                    <div class="toggle-icon">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="rule-details">
+                    <p>عدم التوافق مع العالم بطريقة معقولة وبشكل واقعي ومنها التالي وهناك الكثير من المواقف والامثلة التي تندرج تحت Powergaming</p>
+                </div>
+            </div>
+
+            <!-- Rule 3 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <div class="rule-number">03</div>
+                    <div class="rule-title-section">
+                        <div class="rule-title">
+                            <i class="fas fa-heart-broken"></i>
+                            الخوف على الحياة - NVL
+                        </div>
+                        <div class="rule-subtitle">عدم الخوف بشكل واقعي على حياتك عند التهديد بالأسلحة</div>
+                    </div>
+                    <div class="toggle-icon">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="rule-details">
+                    <p>الخوف على الحياة شي اساسي ومهم جدا</p>
+                    <p>مثال: اذا كان هناك اداة تعرض حياتك للخطر يجب عليك الخوف والاستسلام</p>
+                </div>
+            </div>
+
+            <!-- Rule 4 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <div class="rule-number">04</div>
+                    <div class="rule-title-section">
+                        <div class="rule-title">
+                            <i class="fas fa-brain"></i>
+                            الميتا جيمنج - Metagaming
+                        </div>
+                        <div class="rule-subtitle">استخدام معلومات من خارج اللعبة في اللعب</div>
+                    </div>
+                    <div class="toggle-icon">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="rule-details">
+                    <p>كل المعلومات التي تحصل عليها من خارج اللعبة تعتبر مخالفة</p>
+                    <p>يجب عليك الالتزام بما تعرفه شخصيتك فقط داخل اللعبة</p>
+                </div>
+            </div>
+
+            <!-- Rule 5 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <div class="rule-number">05</div>
+                    <div class="rule-title-section">
+                        <div class="rule-title">
+                            <i class="fas fa-skull-crossbones"></i>
+                            القتل العشوائي - RDM
+                        </div>
+                        <div class="rule-subtitle">قتل الاشخاص دون سبب أو تهديد</div>
+                    </div>
+                    <div class="toggle-icon">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="rule-details">
+                    <p>التهديد بدون عداوة يعتبر قتل عشوائي</p>
+                    <p>القتل العشوائي ممنوع ومخالف للنظام العام للسيرفر</p>
+                </div>
+            </div>
+
+            <!-- Rule 6 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <div class="rule-number">06</div>
+                    <div class="rule-title-section">
+                        <div class="rule-title">
+                            <i class="fas fa-shield-alt"></i>
+                            قانون تقدير الحياة - NWL
+                        </div>
+                        <div class="rule-subtitle">الحفاظ على حياتك وحياة الآخرين</div>
+                    </div>
+                    <div class="toggle-icon">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="rule-details">
+                    <ul>
+                        <li>عدم استهانتك بقتل الأشخاص</li>
+                        <li>عدم مقاومة المجرم أو الشرطة أو أي شخص يحمل سلاح</li>
+                        <li>استعمال حق الدفاع عن النفس عند الضرورة فقط</li>
+                        <li>محاورة اللاعب بشكل جيد والتفاوض معه قبل أي عمل يعرض حياته للخطر</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Rule 7 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <div class="rule-number">07</div>
+                    <div class="rule-title-section">
+                        <div class="rule-title">
+                            <i class="fas fa-car"></i>
+                            قوانين القيادة
+                        </div>
+                        <div class="rule-subtitle">القيادة يجب أن تكون واقعية تماماً</div>
+                    </div>
+                    <div class="toggle-icon">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="rule-details">
+                    <ul>
+                        <li>لا سرعة مفرطة بدون سبب</li>
+                        <li>لا قطع إشارات عشوائي</li>
+                        <li>لا تهور بدون داعٍ</li>
+                        <li>مخالفة هذه القوانين = تحذير Power Gaming أو باند</li>
+                        <li>يمنع استخدام حركه رفع الدباب والنط من أي مكان</li>
+                        <li>يتضمن الجسور والجدران والمباني والعوائق التي ترفع الدباب</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Rule 8 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <div class="rule-number">08</div>
+                    <div class="rule-title-section">
+                        <div class="rule-title">
+                            <i class="fas fa-gavel"></i>
+                            قوانين الإجرام العامة
+                        </div>
+                        <div class="rule-subtitle">قوانين تنظم النشاطات الإجرامية</div>
+                    </div>
+                    <div class="toggle-icon">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="rule-details">
+                    <ul>
+                        <li>ممنوع ملاحقة العساكر بغرض المضايقات أو التدخل في عملهم</li>
+                        <li>يمنع التحلل أو الخروج من المدينة إلا بعد 15 دقيقة من انتهاء السيناريو</li>
+                        <li>يمنع تكوين عداوة لأسباب بسيطة (مشادة كلامية، حادث سيارة، خطف بدون سبب)</li>
+                        <li>يجب التوجه لمركز الشرطة ورفع شكوى واستكمال الرول بلاي</li>
+                        <li>يمنع الدخول في أي سيناريو إلا إذا كانت معرفة رول بلاي لمدة أسبوع على الأقل</li>
+                        <li>يمنع طلب الخدمات (تاكسي، إسعاف) بقصد الخطف أو القتل أو السرقة</li>
+                        <li>في حال رفع شخص عليك سلاحاً يجب الاستسلام الكامل</li>
+                        <li>يمنع خطف أي شخص في مكان عام أو مزدحم</li>
+                        <li>السرقة مسموحة في الأماكن المشبوهة (مناطق بيع الكوكايين، الجزيرة، أماكن بيع القروش)</li>
+                        <li>مسموح بالترصد في الأماكن المشبوهة ما عدا العيادات الخاصة</li>
+                        <li>إذا أسقطت عسكري أو مجرم يمنع نقله للمستشفى إلا إذا كان من عصابتك</li>
+                        <li>عند تبادل إطلاق النار يمنع حمل شخص بيدك أثناء الاشتباك</li>
+                        <li>ممنوع إعطاء معلومات إجرامية للغرباء إلا بعد معرفة أسبوع كامل</li>
+                        <li>يحق للمواطن سرقة العسكري في سيناريوهات سرقة البنوك أو عند وجود عداوة سابقة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>يحق للفريق اتخاذ الإجراء المناسب لمخالفة القوانين.</p>
+            <div class="warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                التكرار في المخالفات قد يؤدي إلى حظر دائم!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ruleCards = document.querySelectorAll('.rule-card');
+
+            ruleCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Check if card is already active
+                    const isActive = card.classList.contains('active');
+
+                    // Close all other cards
+                    ruleCards.forEach(otherCard => {
+                        otherCard.classList.remove('active');
+                    });
+
+                    // Toggle current card only if it wasn't active
+                    if (!isActive) {
+                        card.classList.add('active');
+                    }
+                });
+            });
+
+            // Add keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    ruleCards.forEach(card => card.classList.remove('active'));
+                }
+            });
+        });
+    </script>
+</body>
+</html>
